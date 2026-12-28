@@ -91,6 +91,16 @@ To call the tool from your MCP client, use the new URL `http://127.0.0.1:8000/as
 
 The *path operation* appears in the [interactive API docs](http://127.0.0.1:8000/docs). MCP clients discover the tool directly from the MCP server.
 
+/// tip
+
+Reusing a *path operation function* as an MCP tool is convenient for simple cases, but avoid exposing every individual REST endpoint 1:1 as an MCP tool.
+
+Well-designed MCP tools usually encapsulate a higher-level use case that may combine multiple *path operations* or internal calls into a single tool.
+
+For example, in an online store, instead of exposing separate tools for checking stock (`GET /items/{item}/stock`), fetching pricing (`GET /items/{item}/price`), and creating an order (`POST /orders`), you can expose a single `place_order` tool that validates stock, calculates the total, and creates the order in one call. This reduces round-trips, keeps the tool list small, and makes it easier for AI clients to pick the right tool reliably.
+
+///
+
 ## Dependencies and authentication { #dependencies-and-authentication }
 
 /// warning
